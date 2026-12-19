@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pattern-writing-style — Pacote LaTeX para Padrões de Projeto e Linguagens de Padrões</title>
+  <meta name="description" content="Pacote LaTeX para escrita de padrões de projeto nas formas Coplien e Portland, com referências cruzadas de padrões e antipadrões, índice remissivo e grafo automático em LuaLaTeX.">
+  <meta name="author" content="Geraldo Xexéo">
+  <meta name="theme-color" content="#3730A3">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/pattern-writing-style/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/pattern-writing-style/pt/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../assets/logo.svg" alt="pattern-writing-style">
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Recursos</a>
+        <a href="#examples">Exemplos</a>
+        <a href="#install">Instalação</a>
+        <a href="https://github.com/xexeo/pattern-writing-style" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-logo" src="../assets/logo.svg" alt="pattern-writing-style">
+        <div class="badges">
+          <span class="badge">v0.23</span>
+          <span class="badge neutral">LaTeX / LuaLaTeX</span>
+          <span class="badge neutral">LPPL 1.3c</span>
+        </div>
+        <h1>Escrita estruturada em LaTeX para <em>padrões de projeto</em> e linguagens de padrões.</h1>
+        <p class="lead">Redija catálogos nas formas Coplien ou Portland, referencie padrões e antipadrões com índice remissivo automático e gere o grafo da linguagem de padrões diretamente em LuaLaTeX.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../pattern-writing.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/pattern-writing-style" target="_blank" rel="noopener">Código no GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2 class="sec-title">Feito para artigos PLoP, livros e teses</h2>
+        <p class="sec-sub">Um pacote <code>.sty</code> enxuto que mantém catálogos de padrões consistentes, hiperligados, indexados e mapeados visualmente.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill-tag">Formas</span>
+            <h3>Coplien e Portland</h3>
+            <p>Escreva padrões completos em 6 partes (<code>\coplien</code>) ou regras concisas SE/ENTÃO (<code>\portland</code>), com rótulos personalizáveis em qualquer idioma via <code>\setcoplienkeys</code> e <code>\setportlandkeys</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Referências</span>
+            <h3>Padrões e Antipadrões</h3>
+            <p><code>\pattern</code>, <code>\patternref</code>, <code>\antipattern</code> e <code>\antipatternref</code> criam hiperlinks, destacam antipadrões em vermelho e montam automaticamente o índice remissivo.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Grafos</span>
+            <h3>Grafo Automático</h3>
+            <p>Envolva seu catálogo com <code>\pstartgraph</code> … <code>\pstopgraph</code> e chame <code>\pgetgraph</code> para desenhar automaticamente a rede de padrões com TikZ <code>graphdrawing</code> em LuaLaTeX.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="examples">
+      <div class="wrap">
+        <h2 class="sec-title">Exemplos reais renderizados em LaTeX</h2>
+        <p class="sec-sub">Cada imagem abaixo é uma página real compilada com LuaLaTeX usando <code>pattern-writing.sty</code>. Clique em qualquer página para ampliar.</p>
+
+        <div class="ex-stack">
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Forma Portland · PT-BR</span>
+              <h3>Regras concisas SE / ENTÃO com referências cruzadas</h3>
+              <p>Usa os rótulos padrão em português (<code>SE</code> / <code>ENTÃO</code>), hiperligando padrões (<code>\patternref</code>) e destacando antipadrões em vermelho (<code>\antipattern</code> / <code>\antipatternref</code>).</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="../assets/ex-portland-pt.png" alt="Página renderizada na forma Portland em português" data-zoom>
+                <div class="paper-cap">Clique na imagem para ampliar</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+<pre><code>\usepackage[brazil]{babel}
+\usepackage[nograph,noindex]{pattern-writing}
+
+\pattern{Feedback Imediato}
+\portland
+  {os estudantes demoram a descobrir erros conceituais}
+  {forneça retorno visual logo após cada decisão, combinando com
+   \patternref{Progressão Gradual} sem induzir
+   \antipatternref{Sobrecarga Cognitiva}.}
+
+\pattern{Progressão Gradual}
+\portland
+  {a curva inicial intimida novatos}
+  {introduza mecânicas em estágios curtos com
+   \patternref{Feedback Imediato}.}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Grafo Automático · LuaLaTeX</span>
+              <h3>Grafo da linguagem de padrões gerado a partir do texto</h3>
+              <p><code>\pstartgraph</code> registra cada <code>\pattern</code> como vértice e cada <code>\patternref</code> como aresta; <code>\pgetgraph</code> desenha o grafo automaticamente.</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="../assets/ex-graph-en.png" alt="Página com grafo automático de linguagem de padrões em TikZ" data-zoom>
+                <div class="paper-cap">Clique na imagem para ampliar</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+<pre><code>\usepackage[graph,noindex]{pattern-writing}
+\setPatternGraphLayout{simple necklace layout, node distance=30mm,
+  nodes={draw, rounded corners=4pt, fill=blue!7, inner sep=5pt}}
+\pgraphwidth{!}
+\pgraphlen{5.6cm}
+
+\pstartgraph
+\pattern{MVC} Uses \patternref{Observer} and \patternref{Strategy}.
+\pattern{Observer} Often paired with \patternref{Mediator}.
+\pattern{Strategy} Composed with \patternref{Factory Method}.
+\pattern{Mediator} Coordinates with \patternref{Observer}.
+\pattern{Factory Method} Instantiates \patternref{Strategy} objects.
+\pstopgraph
+
+\begin{center}\pgetgraph\end{center}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Forma Coplien · Inglês</span>
+              <h3>Padrão completo em 6 partes + antipadrão</h3>
+              <p>Rótulos adaptados para inglês com <code>\setcoplienkeys</code> (em português o pacote já traz <em>Problema, Contexto, Forças, Solução, Raciocínio e Contexto Resultante</em> por padrão).</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="../assets/ex-coplien-en.png" alt="Página renderizada na forma Coplien em inglês" data-zoom>
+                <div class="paper-cap">Clique na imagem para ampliar</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+<pre><code>\usepackage[nograph,noindex]{pattern-writing}
+\setcoplienkeys{Problem}{Context}{Forces}{Solution}{Rationale}{Resulting Context}
+
+\pattern{Adapter}
+\coplien
+  {A client expects a specific interface, but an existing
+   reusable component exposes an incompatible one.}
+  {You are integrating third-party libraries or legacy modules...}
+  {Modifying vendor source code breaks upgrades...}
+  {Introduce a wrapper class, optionally combined with \patternref{Facade}.}
+  {Decoupling translation avoids the \antipatternref{Golden Hammer}.}
+  {Clients collaborate transparently with legacy services.}
+
+\antipattern{Golden Hammer} --- over-relying on a single familiar tool.</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Instalação e início rápido</h2>
+        <p class="sec-sub">Clone o repositório ou copie <code>pattern-writing.sty</code> para o seu projeto LaTeX. Use <code>lualatex</code> quando habilitar grafos automáticos (<code>[graph]</code>).</p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copiar</button>
+<pre><code>\usepackage[graph,index]{pattern-writing}   % LuaLaTeX (com grafo e índice)
+% ou:
+\usepackage[nograph,noindex]{pattern-writing} % pdfLaTeX / LuaLaTeX</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="Visualização ampliada"></div>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.parentElement.querySelector('pre code').innerText;
+        navigator.clipboard.writeText(code).then(function () {
+          var old = btn.textContent; btn.textContent = 'Copiado!';
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        });
+      });
+    });
+    var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(function (img) {
+      img.addEventListener('click', function () { lbImg.src = img.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  </script>
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>

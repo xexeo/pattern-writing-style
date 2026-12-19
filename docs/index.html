@@ -3,59 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pattern-writing-style — LaTeX Style for Pattern Writing</title>
-  <meta name="description" content="LaTeX style and macros for writing structured software, game, and educational design patterns.">
+  <title>pattern-writing-style — LaTeX Package for Design Patterns &amp; Pattern Languages</title>
+  <meta name="description" content="LaTeX package for writing design patterns in Coplien and Portland forms, with hyperlinked pattern/anti-pattern references, indexing, and automatic LuaLaTeX relationship graphs.">
   <meta name="author" content="Geraldo Xexéo">
   <meta name="theme-color" content="#3730A3">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/pattern-writing-style/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/pattern-writing-style/pt/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="nav-brand" href="./"><img src="assets/logo.svg" alt="pattern-writing-style"></a>
+      <a class="nav-brand" href="./">
+        <img src="assets/logo.svg" alt="pattern-writing-style">
+      </a>
       <nav class="nav-links">
-        <a href="#about">About</a><a href="#repo">Repository</a>
-        <a class="nav-gh" href="https://github.com/xexeo/pattern-writing-style">GitHub ↗</a>
+        <a href="#features">Features</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/xexeo/pattern-writing-style" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
       </nav>
     </div>
   </header>
+
   <main>
     <section class="hero">
       <div class="wrap">
         <img class="hero-logo" src="assets/logo.svg" alt="pattern-writing-style">
-        <h1>Clean LaTeX typography for <em>design patterns</em>.</h1>
-        <p class="lead">Structured LaTeX macros and templates for authoring pattern languages (Context, Problem, Forces, Solution, Consequences, and Related Patterns).</p>
-        <div class="badges"><span class="badge">LaTeX Style</span><span class="badge">Pattern Languages</span><span class="badge">Open Source</span></div>
-        <div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/pattern-writing-style">Get the Style on GitHub ↗</a></div>
+        <div class="badges">
+          <span class="badge">v0.23</span>
+          <span class="badge neutral">LaTeX / LuaLaTeX</span>
+          <span class="badge neutral">LPPL 1.3c</span>
+        </div>
+        <h1>Structured LaTeX authoring for <em>design patterns</em> &amp; pattern languages.</h1>
+        <p class="lead">Write catalogs in Coplien or Portland form, cross-reference patterns and anti-patterns with automatic indexing, and generate the pattern-language relationship graph directly in LuaLaTeX.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="pattern-writing.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/pattern-writing-style" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
       </div>
     </section>
-    
-<section id="about">
-  <div class="wrap">
-    <h2>Structured Pattern Authoring</h2>
-    <div class="grid-3">
-      <article class="card"><h3>Consistent Sections</h3><p>Standardizes Context, Problem, Forces, Solution, and Consequences across multi-pattern catalogs.</p></article>
-      <article class="card"><h3>Cross-References</h3><p>Clean linking between related patterns and bibliographic citations (<code>padroes.bib</code>).</p></article>
-      <article class="card"><h3>Publication Ready</h3><p>Works smoothly for pattern workshops (PLoP / SugarLoafPLoP), books, and theses.</p></article>
-    </div>
-  </div>
-</section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2 class="sec-title">Built for PLoP papers, books, and theses</h2>
+        <p class="sec-sub">One compact <code>.sty</code> package that keeps pattern catalogs consistent, hyperlinked, indexed, and visually mapped.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill-tag">Forms</span>
+            <h3>Coplien &amp; Portland</h3>
+            <p>Author full 6-part Coplien patterns (<code>\coplien</code>) or concise IF/THEN Portland rules (<code>\portland</code>), with customizable headings in any language via <code>\setcoplienkeys</code> and <code>\setportlandkeys</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Cross-Links</span>
+            <h3>Patterns &amp; Anti-patterns</h3>
+            <p><code>\pattern</code>, <code>\patternref</code>, <code>\antipattern</code>, and <code>\antipatternref</code> create hyperlinks, highlight anti-patterns in red, and populate a bold/regular subject index automatically.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Graphs</span>
+            <h3>Automatic Language Graph</h3>
+            <p>Wrap your catalog with <code>\pstartgraph</code> … <code>\pstopgraph</code> and call <code>\pgetgraph</code> to draw the pattern network automatically with TikZ <code>graphdrawing</code> in LuaLaTeX.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="examples">
+      <div class="wrap">
+        <h2 class="sec-title">Rendered LaTeX examples</h2>
+        <p class="sec-sub">Every preview below is a real page compiled with LuaLaTeX using <code>pattern-writing.sty</code>. Click any page to zoom.</p>
+
+        <div class="ex-stack">
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Coplien Form · English</span>
+              <h3>Structured pattern + anti-pattern cross-reference</h3>
+              <p>Customizes headings to English with <code>\setcoplienkeys</code>, links to a related pattern (<code>\patternref</code>), and highlights an anti-pattern (<code>\antipattern</code> / <code>\antipatternref</code>).</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="assets/ex-coplien-en.png" alt="Rendered Coplien pattern page in English" data-zoom>
+                <div class="paper-cap">Click image to enlarge</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[nograph,noindex]{pattern-writing}
+\setcoplienkeys{Problem}{Context}{Forces}{Solution}{Rationale}{Resulting Context}
+
+\pattern{Adapter}
+\coplien
+  {A client expects a specific interface, but an existing
+   reusable component exposes an incompatible one.}
+  {You are integrating third-party libraries or legacy modules...}
+  {Modifying vendor source code breaks upgrades...}
+  {Introduce a wrapper class that implements the target interface,
+   optionally combined with \patternref{Facade}.}
+  {Decoupling translation avoids the \antipatternref{Golden Hammer}.}
+  {Clients collaborate transparently with legacy services.}
+
+\antipattern{Golden Hammer} --- over-relying on a single familiar tool.</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Automatic Graph · LuaLaTeX</span>
+              <h3>Pattern language graph generated from prose</h3>
+              <p><code>\pstartgraph</code> records every <code>\pattern</code> as a node and every <code>\patternref</code> as an edge, then <code>\pgetgraph</code> draws the circular/force layout automatically.</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="assets/ex-graph-en.png" alt="Rendered pattern language page with automatic TikZ graph" data-zoom>
+                <div class="paper-cap">Click image to enlarge</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[graph,noindex]{pattern-writing}
+\setPatternGraphLayout{simple necklace layout, node distance=30mm,
+  nodes={draw, rounded corners=4pt, fill=blue!7, inner sep=5pt}}
+\pgraphwidth{!}
+\pgraphlen{5.6cm}
+
+\pstartgraph
+\pattern{MVC} Uses \patternref{Observer} and \patternref{Strategy}.
+\pattern{Observer} Often paired with \patternref{Mediator}.
+\pattern{Strategy} Composed with \patternref{Factory Method}.
+\pattern{Mediator} Coordinates with \patternref{Observer}.
+\pattern{Factory Method} Instantiates \patternref{Strategy} objects.
+\pstopgraph
+
+\begin{center}\pgetgraph\end{center}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Portland Form · Portuguese</span>
+              <h3>Concise SE / ENTÃO pattern rules</h3>
+              <p>Out-of-the-box Portuguese defaults (<code>SE</code> / <code>ENTÃO</code>) for rapid game-design and educational pattern catalogs (switchable to <code>IF</code> / <code>THEN</code> via <code>\setportlandkeys{IF}{THEN}</code>).</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="assets/ex-portland-pt.png" alt="Rendered Portland form catalog in Portuguese" data-zoom>
+                <div class="paper-cap">Click image to enlarge</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[brazil]{babel}
+\usepackage[nograph,noindex]{pattern-writing}
+
+\pattern{Feedback Imediato}
+\portland
+  {os estudantes demoram a descobrir erros conceituais}
+  {forneça retorno visual logo após cada decisão, combinando com
+   \patternref{Progressão Gradual} sem induzir
+   \antipatternref{Sobrecarga Cognitiva}.}
+
+\pattern{Progressão Gradual}
+\portland
+  {a curva inicial intimida novatos}
+  {introduza mecânicas em estágios curtos com
+   \patternref{Feedback Imediato}.}</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Installation &amp; quick start</h2>
+        <p class="sec-sub">Clone the repository or copy <code>pattern-writing.sty</code> into your LaTeX project. Use <code>lualatex</code> when enabling automatic relationship graphs (<code>[graph]</code>).</p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[graph,index]{pattern-writing}   % LuaLaTeX (with graph &amp; index)
+% or:
+\usepackage[nograph,noindex]{pattern-writing} % pdfLaTeX / LuaLaTeX</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <img src="assets/logo.svg" alt="pattern-writing-style">
-        <p>© 2026 <a href="https://xexeo.net">Geraldo Xexéo</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xexeo/pattern-writing-style">GitHub ↗</a>
-        <a href="https://xexeo.github.io/">Hub Geraldo Xexéo ↗</a>
-        <a href="https://xexeo.net">xexeo.net ↗</a>
-      </div>
-    </div>
-  </footer>
-  
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="Zoomed preview"></div>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.parentElement.querySelector('pre code').innerText;
+        navigator.clipboard.writeText(code).then(function () {
+          var old = btn.textContent; btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        });
+      });
+    });
+    var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(function (img) {
+      img.addEventListener('click', function () { lbImg.src = img.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  </script>
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>
 </body>
